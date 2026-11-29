@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+require_relative "lib/sloop/base/version"
+
+Gem::Specification.new do |spec|
+  spec.name = "sloop-base"
+  spec.version = Sloop::Base::VERSION
+  spec.authors = ["Jorge Lebrijo"]
+  spec.email = ["jlebrijo@gmail.com"]
+  spec.summary = "Shared Rails application configuration and credentials helpers"
+  spec.description = "Provides the App and Cred helpers shared by Stableloop applications."
+  spec.homepage = "https://github.com/jlebrijo/sloop-base"
+  spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.2"
+
+  spec.files = Dir.chdir(__dir__) do
+    Dir["lib/**/*", "README.md", "LICENSE"].select { |path| File.file?(path) }
+  end
+  spec.require_paths = ["lib"]
+  spec.add_dependency "railties", ">= 7.0"
+end
