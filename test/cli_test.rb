@@ -49,7 +49,7 @@ class CLITest < Minitest::Test
   end
 
   def test_init_creates_configuration_and_preserves_gitignore
-    _, stderr, status = run_cli("init", "example_app")
+    _, stderr, status = run_cli("new", "example_app")
     assert status.success?, stderr
     assert_includes stderr, "Cred[:db_user]"
     assert_includes stderr, "Cred[:db_pass]"
@@ -76,20 +76,21 @@ class CLITest < Minitest::Test
   end
 
   def test_existing_idea_rule_is_not_duplicated
-    _, stderr, status = run_cli("init", "example", "GITIGNORE_CONTENT" => ".idea/\n")
+    _, stderr, status = run_cli("new", "example", "GITIGNORE_CONTENT" => ".idea/\n")
     assert status.success?, stderr
     assert_equal ".idea/\n", File.read(File.join(@directory, "example", ".gitignore"))
   end
 
   def test_gemfile_with_trailing_newline_is_preserved
-    _, stderr, status = run_cli("init", "example", "GEMFILE_CONTENT" => "gem 'rails'\n")
+    _, stderr, status = run_cli("new", "example", "GEMFILE_CONTENT" => "gem 'rails'\n")
     assert status.success?, stderr
     assert_equal "gem 'rails'\ngem \"sloop-base\", require: \"sloop/base\"\n",
                  File.read(File.join(@directory, "example", "Gemfile"))
   end
 
   def test_invalid_arguments_do_not_run_rails
-    [[], ["init"], ["init", "../example"], ["init", "example", "extra"], ["other", "example"]].each do |args|
+    [[], ["new"], ["new", "../example"], ["new", "example", "extra"], ["other", "example"],
+     ["init", "example"]].each do |args|
       _, stderr, status = run_cli(*args)
       refute status.success?
       assert_includes stderr, "Usage:"
@@ -99,7 +100,7 @@ class CLITest < Minitest::Test
 
   def test_existing_application_is_not_modified
     FileUtils.mkdir_p(File.join(@directory, "example"))
-    _, stderr, status = run_cli("init", "example")
+    _, stderr, status = run_cli("new", "example")
     refute status.success?
     assert_includes stderr, "already exists"
     refute File.exist?(File.join(@directory, "rails-args.json"))
@@ -107,21 +108,21 @@ class CLITest < Minitest::Test
 
   def test_dangling_symlink_is_not_overwritten
     File.symlink("missing", File.join(@directory, "example"))
-    _, stderr, status = run_cli("init", "example")
+    _, stderr, status = run_cli("new", "example")
     refute status.success?
     assert_includes stderr, "already exists"
     refute File.exist?(File.join(@directory, "rails-args.json"))
   end
 
   def test_rails_failure_is_reported
-    _, stderr, status = run_cli("init", "example", "FAIL_RAILS" => "1")
+    _, stderr, status = run_cli("new", "example", "FAIL_RAILS" => "1")
     refute status.success?
     assert_includes stderr, "rails new failed"
     refute File.exist?(File.join(@directory, "example"))
   end
 
   def test_bundle_failure_is_reported
-    _, stderr, status = run_cli("init", "example", "FAIL_BUNDLE" => "1")
+    _, stderr, status = run_cli("new", "example", "FAIL_BUNDLE" => "1")
     refute status.success?
     assert_includes stderr, "bundle install failed in example"
     refute_includes stderr, "'cred'"
@@ -129,7 +130,7 @@ class CLITest < Minitest::Test
   end
 
   def test_bash_function_changes_directory_after_success
-    script = 'source "$1"; sloop-base init example; result=$?; printf "STATUS=%s\nPWD=%s\n" "$result" "$PWD"'
+    script = 'source "$1"; sloop-base new example; result=$?; printf "STATUS=%s\nPWD=%s\n" "$result" "$PWD"'
     stdout, stderr, status = Open3.capture3(
       { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch("PATH")}", "CDPATH" => "/" },
       "bash", "-c", script, "bash", File.join(ROOT, "lib", "sloop", "base", "sloop-base.bash"),
@@ -141,7 +142,7 @@ class CLITest < Minitest::Test
   end
 
   def test_bash_function_stays_in_directory_after_failure
-    script = 'source "$1"; sloop-base init example; result=$?; printf "STATUS=%s\nPWD=%s\n" "$result" "$PWD"'
+    script = 'source "$1"; sloop-base new example; result=$?; printf "STATUS=%s\nPWD=%s\n" "$result" "$PWD"'
     stdout, stderr, status = Open3.capture3(
       { "PATH" => "#{@bin}#{File::PATH_SEPARATOR}#{ENV.fetch("PATH")}", "FAIL_RAILS" => "1" },
       "bash", "-c", script, "bash", File.join(ROOT, "lib", "sloop", "base", "sloop-base.bash"),

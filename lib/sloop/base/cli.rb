@@ -9,8 +9,8 @@ module Sloop
       def self.run(args)
         return Skeleton.run if args == ["skeleton"]
 
-        unless args.length == 2 && args.first == "init" && args.last.match?(/\A[a-zA-Z][a-zA-Z0-9_-]*\z/)
-          warn "Usage: sloop-base init app_name | sloop-base skeleton"
+        unless args.length == 2 && args.first == "new" && args.last.match?(/\A[a-zA-Z][a-zA-Z0-9_-]*\z/)
+          warn "Usage: sloop-base new app_name | sloop-base skeleton"
           return 1
         end
 

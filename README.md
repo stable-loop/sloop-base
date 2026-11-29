@@ -37,7 +37,7 @@ source "$(ruby -e 'print Gem::Specification.find_by_name("sloop-base").full_gem_
 Then run:
 
 ```sh
-sloop-base init app_name
+sloop-base new app_name
 ```
 
 This creates a Rails application with PostgreSQL, importmap and Bootstrap,
