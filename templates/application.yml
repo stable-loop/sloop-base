@@ -5,6 +5,7 @@ shared:
   summary: AppName little description
   description: AppName long description
   url: https://appname.com
+  repo_url: git@github.com:stable-loop/appname.git
   domain: appname.com
   tag: appname
   local_port: 3016
