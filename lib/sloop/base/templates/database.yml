@@ -1,0 +1,35 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  version: 19
+  port: 5432
+  host: localhost
+  username: <%= Cred[:db_user] %>
+  password: <%= Cred[:db_pass] %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+
+development:
+  <<: *default
+  database: __APP_NAME___development
+
+test:
+  <<: *default
+  database: __APP_NAME___test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: __APP_NAME___production
+  cache:
+    <<: *primary_production
+    database: __APP_NAME___production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: __APP_NAME___production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: __APP_NAME___production_cable
+    migrations_paths: db/cable_migrate
