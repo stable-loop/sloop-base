@@ -59,7 +59,7 @@ class CLITest < Minitest::Test
                    RbConfig.ruby, EXECUTABLE, *args, chdir: @directory)
   end
 
-  def test_init_creates_configuration_and_preserves_gitignore
+  def test_new_creates_application_without_running_skeleton
     _, stderr, status = run_cli("new", "example_app")
     assert status.success?, stderr
     assert_includes stderr, "Cred[:db_user]"
@@ -77,6 +77,11 @@ class CLITest < Minitest::Test
     assert_equal "source 'https://rubygems.org'\ngem \"sloop-base\", require: \"sloop/base\"\n",
                  File.read(File.join(@directory, "example_app", "Gemfile"))
     assert_equal ["install"], JSON.parse(File.read(File.join(@directory, "example_app", "bundle-args.json")))
+    assert_equal "Rails.application.routes.draw do\nend\n",
+                 File.read(File.join(@directory, "example_app", "config/routes.rb"))
+    refute_includes File.read(File.join(@directory, "example_app", "app/assets/stylesheets/application.scss")),
+                    "@import 'sloop_base/docs';"
+    refute File.exist?(File.join(@directory, "example_app", "config/features.yml"))
 
     template = File.read(File.join(ROOT, "lib", "sloop", "base", "templates", "database.yml"))
     database = File.read(File.join(@directory, "example_app", "config", "database.yml"))
@@ -84,16 +89,15 @@ class CLITest < Minitest::Test
     %w[development test production production_cache production_queue production_cable].each do |suffix|
       assert_includes database, "database: example_app_#{suffix}"
     end
-    assert_equal File.read(File.join(ROOT, "templates", "application.yml")),
-                 File.read(File.join(@directory, "example_app", "config", "application.yml"))
+    refute File.exist?(File.join(@directory, "example_app", "config", "application.yml"))
     application = File.read(File.join(@directory, "example_app", "config", "application.rb"))
-    assert_includes application, 'require "sloop/base"'
-    assert_includes application, "config.time_zone = ::App[:time_zone]"
+    refute_includes application, 'require "sloop/base"'
+    refute_includes application, "config.time_zone = ::App[:time_zone]"
     package = JSON.parse(File.read(File.join(@directory, "example_app", "package.json")))
-    assert_equal "bundle exec sloop-base-sync-package-metadata", package.fetch("scripts").fetch("preinstall")
-    assert_equal "bundle exec sloop-base-sync-package-metadata", package.fetch("scripts").fetch("sync:metadata")
-    assert File.file?(File.join(@directory, "example_app", "public", "desktop-1280x720.webp"))
-    assert File.file?(File.join(@directory, "example_app", "public", "mobile-435x900.webp"))
+    assert_equal({ "build:css:compile" => "sass input:output", "watch:css" => "sass --ext scss" },
+                 package.fetch("scripts"))
+    refute File.exist?(File.join(@directory, "example_app", "public", "desktop-1280x720.webp"))
+    refute File.exist?(File.join(@directory, "example_app", "public", "mobile-435x900.webp"))
   end
 
   def test_existing_idea_rule_is_not_duplicated

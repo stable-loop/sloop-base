@@ -41,11 +41,6 @@ module Sloop
         gemfile_content += "\n" unless gemfile_content.empty? || gemfile_content.end_with?("\n")
         File.write(gemfile, "#{gemfile_content}gem \"sloop-base\", require: \"sloop/base\"\n")
 
-        unless Dir.chdir(app_name) { Skeleton.run }.zero?
-          warn "Error: failed to configure sloop-base skeleton in #{app_name}"
-          return 1
-        end
-
         unless system("bundle", "install", chdir: app_name)
           warn "Error: bundle install failed in #{app_name}"
           return 1
