@@ -1,0 +1,21 @@
+!!!
+%html{ data: { document: yield_or_default(:title) } }
+  %head
+    = render "layouts/meta_tags"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    = stylesheet_link_tag :application, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body.p-3.pt-5{ data: { controller: "config--theme" } }
+    = render "layouts/navbar"
+    = render "layouts/settings"
+    = render "layouts/flash"
+    .print-content.docs-content
+      .container.py-3
+        .row.flex-column.flex-md-row
+          = render "docs/sidebar"
+          %article.col-md{ style: "min-width: 0;" }
+            = yield
+    = render "layouts/footer"
+    = render "layouts/javascript"

@@ -1,0 +1,15 @@
+#offcanvasRight.offcanvas.offcanvas-end{ "aria-labelledby" => "offcanvasRightLabel", tabindex: "-1" }
+  .offcanvas-header
+    %h5#offcanvasRightLabel.offcanvas-title #{t 'setting.settings'}
+    %button.btn-close{ "aria-label" => t('actions.close'), "data-bs-dismiss" => "offcanvas", :type => "button" }
+  .offcanvas-body
+    .form-check.form-switch.mb-3
+      %input.form-check-input{ type: "checkbox", data: { action: "config--theme#toggle" }, checked: dark_mode? }
+      %label.form-check-label= t 'setting.dark_mode'
+    %div
+      .btn-group#locale{ role: "group" }
+        - I18n.available_locales.each do |l|
+          - text_color = ((locale == l || dark_mode?) ? "text-white" : "text-body")
+          - btn_color = ((locale == l) ? "btn-primary" : "btn-secondary")
+          %button.btn{ class: btn_color }
+            = link_to t("setting.locale_#{l}".to_sym), "/locale/#{l}", class: "link-underline link-underline-opacity-0 #{text_color} p-0"

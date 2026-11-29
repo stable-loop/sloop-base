@@ -55,6 +55,22 @@ rails db:create
 rails s
 ```
 
+## Application skeleton
+
+From the root of a Rails application with `sloop-base` installed, run:
+
+```sh
+bundle exec sloop-base skeleton
+```
+
+The engine supplies the documentation pages, layouts, PWA, localization,
+pricing features and Stimulus controllers. The command adds their routes,
+copies the default `config/features.yml` and navigation images when missing,
+removes the generated ERB layout and PWA manifest files so the engine's Haml
+views can be used, and configures the documentation stylesheet. The application must have an importmap and
+Bootstrap CSS setup. Without authentication the public pages remain usable;
+install and initialize `sloop-auth` to enable the sign-in links.
+
 ## Releasing
 
 Sign in to RubyGems with `gem signin`, update `lib/sloop/base/version.rb` to

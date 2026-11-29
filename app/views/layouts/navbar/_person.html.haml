@@ -1,0 +1,13 @@
+%li.nav-item.dropdown.dropdown-hover.print-hide
+  %a.nav-link.dropdown-toggle{ 'data-bs-toggle': "dropdown", href: "#", aria_expanded: "false", role: "button" }
+    %i.bi.bi-person-circle
+    %span.d-sm-none= t 'navbar.person'
+  %ul.dropdown-menu
+    %li
+      = link_to edit_user_registration_path, class: "dropdown-item" do
+        %i.bi.bi-person
+        = t 'user.profile'
+    %li
+      = link_to destroy_user_session_path, class: "dropdown-item", data: {  turbo_method: :delete } do
+        %i.bi.bi-box-arrow-left
+        = t 'user.exit'

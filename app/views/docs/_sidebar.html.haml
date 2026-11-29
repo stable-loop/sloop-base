@@ -1,0 +1,7 @@
+.docs-sidebar-column.col-md-3.flex-shrink-0
+  = render "docs/sidebar_toggle"
+  %aside#docs-sidebar.collapse.collapse-horizontal.show{ style: "max-width: 100%;" }
+    %nav.pe-3.pb-3{ "aria-label": t("docs.link"), style: "width: 18rem; max-width: 100%;" }
+      %ul.nav.nav-pills.flex-column
+        %li.nav-item
+          %span.nav-link.text-muted.fw-semibold= t("under_construction")

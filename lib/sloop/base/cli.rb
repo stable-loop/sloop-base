@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
 require "securerandom"
+require_relative "skeleton"
 
 module Sloop
   module Base
     class CLI
       def self.run(args)
+        return Skeleton.run if args == ["skeleton"]
+
         unless args.length == 2 && args.first == "init" && args.last.match?(/\A[a-zA-Z][a-zA-Z0-9_-]*\z/)
-          warn "Usage: sloop-base init app_name"
+          warn "Usage: sloop-base init app_name | sloop-base skeleton"
           return 1
         end
 

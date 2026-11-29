@@ -1,0 +1,40 @@
+en:
+  title: "Application"
+  description: "Application"
+  under_construction: "Under construction"
+  actions:
+    close: "Close"
+  navbar:
+    configuration: "Settings"
+    person: "Account"
+  setting:
+    settings: "Settings"
+  docs:
+    toggle_sidebar: "Toggle sidebar"
+    hide: "Hide"
+  landing:
+    title: "Welcome"
+    description: "Welcome"
+    start: "Get started"
+  pricing:
+    feature: "Feature"
+    visitors: "Visitors"
+    registered: "Registered users"
+    subscribed: "Subscribers"
+    available: "Available"
+    unavailable: "Unavailable"
+    public_note: "Public features are available to everyone."
+    ownership_note: "Some features require an account."
+    offline_note: "Availability may vary when offline."
+  about:
+    title: "About"
+    description: "About this application"
+    eyebrow: "About us"
+    intro: "Learn more about this application."
+    origin_title: "Our story"
+    origin_body: "This application was created to help people."
+    development_title_prefix: "Developed by"
+    development_body_after: "builds software for people."
+    vision_title: "Our vision"
+    vision_body: "Make useful tools accessible to everyone."
+    blessing: "Thank you for visiting."
