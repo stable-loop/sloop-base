@@ -54,3 +54,10 @@ After creating the credentials, create the database and start the server:
 rails db:create
 rails s
 ```
+
+## Releasing
+
+Sign in to RubyGems with `gem signin`, update `lib/sloop/base/version.rb` to
+an unpublished version, and run `rake release` from the repository. This builds
+the gem and publishes it to RubyGems.org; the account must have permission to
+publish `sloop-base`. Rake must be installed.
