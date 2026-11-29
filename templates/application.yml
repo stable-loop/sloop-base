@@ -1,0 +1,18 @@
+shared:
+  name: AppName
+  version: 1.0.0
+  time_zone: Europe/Madrid
+  summary: AppName little description
+  description: AppName long description
+  url: https://appname.com
+  domain: appname.com
+  tag: appname
+  local_port: 3016
+  id: com.appname.app
+  developer: Stableloop.dev
+  email: support@stableloop.dev
+  s3_public:
+    bucket: stableloop-public
+    endpoint: https://s3.fr-par.scw.cloud
+    region: fr-par
+    prefix: appname/

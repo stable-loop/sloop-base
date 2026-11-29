@@ -24,8 +24,19 @@ class CLITest < Minitest::Test
       File.write("rails-args.json", JSON.generate(ARGV))
       exit 1 if ENV["FAIL_RAILS"]
       FileUtils.mkdir_p(File.join(ARGV[1], "config"))
+      FileUtils.mkdir_p(File.join(ARGV[1], "app/assets/stylesheets"))
+      FileUtils.mkdir_p(File.join(ARGV[1], "public"))
       File.write(File.join(ARGV[1], ".gitignore"), ENV.fetch("GITIGNORE_CONTENT", "/log"))
       File.write(File.join(ARGV[1], "Gemfile"), ENV.fetch("GEMFILE_CONTENT", "source 'https://rubygems.org'"))
+      File.write(File.join(ARGV[1], "config", "routes.rb"), "Rails.application.routes.draw do\nend\n")
+      File.write(File.join(ARGV[1], "config", "application.rb"),
+                 "Bundler.require(*Rails.groups)\nmodule Example\n  class Application < Rails::Application\n" \
+                 "    config.load_defaults 8.0\n  end\nend\n")
+      File.write(File.join(ARGV[1], "app/assets/stylesheets/application.scss"), "")
+      File.write(File.join(ARGV[1], "package.json"), JSON.generate("scripts" => {
+        "build:css:compile" => "sass input:output",
+        "watch:css" => "sass --ext scss"
+      }))
     RUBY
     FileUtils.chmod(0o755, rails)
     bundle = File.join(@bin, "bundle")
@@ -73,6 +84,16 @@ class CLITest < Minitest::Test
     %w[development test production production_cache production_queue production_cable].each do |suffix|
       assert_includes database, "database: example_app_#{suffix}"
     end
+    assert_equal File.read(File.join(ROOT, "templates", "application.yml")),
+                 File.read(File.join(@directory, "example_app", "config", "application.yml"))
+    application = File.read(File.join(@directory, "example_app", "config", "application.rb"))
+    assert_includes application, 'require "sloop/base"'
+    assert_includes application, "config.time_zone = ::App[:time_zone]"
+    package = JSON.parse(File.read(File.join(@directory, "example_app", "package.json")))
+    assert_equal "bundle exec sloop-base-sync-package-metadata", package.fetch("scripts").fetch("preinstall")
+    assert_equal "bundle exec sloop-base-sync-package-metadata", package.fetch("scripts").fetch("sync:metadata")
+    assert File.file?(File.join(@directory, "example_app", "public", "desktop-1280x720.webp"))
+    assert File.file?(File.join(@directory, "example_app", "public", "mobile-435x900.webp"))
   end
 
   def test_existing_idea_rule_is_not_duplicated
@@ -158,7 +179,11 @@ class CLITest < Minitest::Test
     spec = Gem::Specification.load(File.join(ROOT, "sloop-base.gemspec"))
     assert_includes spec.executables, "sloop-base"
     assert_includes spec.files, "exe/sloop-base"
+    assert_includes spec.files, "exe/sloop-base-sync-package-metadata"
     assert_includes spec.files, "lib/sloop/base/templates/database.yml"
     assert_includes spec.files, "lib/sloop/base/sloop-base.bash"
+    assert_includes spec.files, "templates/application.yml"
+    assert_includes spec.files, "templates/public/desktop-1280x720.webp"
+    assert_includes spec.files, "templates/public/mobile-435x900.webp"
   end
 end

@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
     Dir["app/**/*", "config/**/*", "exe/*", "lib/**/*", "templates/**/*", "README.md", "LICENSE"].select { |path| File.file?(path) }
   end
   spec.bindir = "exe"
-  spec.executables = ["sloop-base"]
+  spec.executables = ["sloop-base", "sloop-base-sync-package-metadata"]
   spec.require_paths = ["lib"]
   spec.add_dependency "railties", ">= 7.0"
   spec.add_dependency "haml-rails"

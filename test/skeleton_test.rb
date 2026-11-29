@@ -13,9 +13,11 @@ class SkeletonTest < Minitest::Test
 
   def setup
     @directory = Dir.mktmpdir("sloop-base-skeleton")
-    %w[config app/views/layouts app/views/pwa app/assets/stylesheets app/assets/images].each do |path|
+    %w[config app/views/layouts app/views/pwa app/assets/stylesheets app/assets/images public].each do |path|
       FileUtils.mkdir_p(File.join(@directory, path))
     end
+    write("config/application.rb", "Bundler.require(*Rails.groups)\nmodule Example\n  class Application < Rails::Application\n" \
+                                  "    config.load_defaults 8.0\n  end\nend\n")
     write("config/routes.rb", "Rails.application.routes.draw do\n  # root 'example#index'\nend\n")
     write("app/views/layouts/application.html.erb", "existing layout")
     write("app/views/layouts/application.html.haml", "custom Haml layout")
@@ -62,8 +64,16 @@ class SkeletonTest < Minitest::Test
     assert_includes routes, 'get "/locale/:id" => "locale#switch"'
     package = read("package.json")
     assert_includes package, "bundle show sloop-base"
+    package_data = JSON.parse(package)
+    assert_equal "bundle exec sloop-base-sync-package-metadata", package_data.fetch("scripts").fetch("preinstall")
+    assert_equal "bundle exec sloop-base-sync-package-metadata", package_data.fetch("scripts").fetch("sync:metadata")
     stylesheet = read("app/assets/stylesheets/application.bootstrap.scss")
     assert_includes stylesheet, "@import 'sloop_base/docs';"
+    assert_includes read("config/application.rb"), 'require "sloop/base"'
+    assert_includes read("config/application.rb"), "config.time_zone = ::App[:time_zone]"
+    assert_equal File.read(File.join(ROOT, "templates", "application.yml")), read("config/application.yml")
+    assert File.file?(File.join(@directory, "public", "desktop-1280x720.webp"))
+    assert File.file?(File.join(@directory, "public", "mobile-435x900.webp"))
     _, stderr, status = run_skeleton
     assert status.success?, stderr
     assert_equal routes, read("config/routes.rb")
@@ -109,6 +119,8 @@ class SkeletonTest < Minitest::Test
       app/views/pwa/manifest.json.haml app/views/pwa/service-worker.js.erb
       app/assets/javascripts/controllers/config/theme_controller.js
       config/initializers/locale.rb config/importmap.rb templates/config/features.yml
+      templates/application.yml
+      templates/public/desktop-1280x720.webp templates/public/mobile-435x900.webp
     ].each { |path| assert_includes spec.files, path }
   end
 end

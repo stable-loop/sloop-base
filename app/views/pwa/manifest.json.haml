@@ -1,19 +1,36 @@
-{
-"id": "#{Rails.env.development? ? 'http://localhost:3000' : 'https://repebox.com'}",
-"start_url": "/",
-"scope": "/",
-"name": "Repebox",
-"short_name": "Repebox",
-"description": "Build and manage your song repertoire, organize setlists, and prepare for your next concert.",
-"categories": ["music", "entertainment"],
-"display": "fullscreen",
-"icons": [
-{
-"src": "/icon.svg",
-"type": "image/svg+xml",
-"sizes": "any"
-}
-],
-"theme_color": "white",
-"background_color": "white"
-}
+:plain
+  {
+    "id": "#{Rails.env.development? ? "http://localhost:#{App[:local_port]}" : App[:url]}",
+    "start_url": "/",
+    "scope": "/",
+    "name": "#{App[:name]}",
+    "short_name": "#{App[:name]}",
+    "description": "#{App[:description]}",
+    "categories": ["music", "entertainment"],
+    "display": "fullscreen",
+    "icons": [
+      {
+        "src": "/icon.png?v=2",
+        "type": "image/png",
+        "sizes": "512x512"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/desktop-1280x720.webp",
+        "type": "image/webp",
+        "sizes": "1280x720",
+        "form_factor": "wide",
+        "label": "Desktop view"
+      },
+      {
+        "src": "/mobile-435x900.webp",
+        "type": "image/webp",
+        "sizes": "435x900",
+        "form_factor": "narrow",
+        "label": "Mobile view"
+      }
+    ],
+    "theme_color": "white",
+    "background_color": "white"
+  }

@@ -26,6 +26,10 @@ module Sloop
       ].freeze
       SASS_GEM_PATH = '$(bundle show sloop-base 2>/dev/null || printf ../sloop-base)/app/assets/stylesheets'
       SASS_LOAD_PATH = "--load-path=#{SASS_GEM_PATH}"
+      PACKAGE_SCRIPTS = {
+        "sync:metadata" => "bundle exec sloop-base-sync-package-metadata",
+        "preinstall" => "bundle exec sloop-base-sync-package-metadata"
+      }.freeze
 
       def self.run
         host = Dir.pwd
@@ -37,6 +41,8 @@ module Sloop
         end
         updated = routes.sub(/\nend\s*\z/, "\n#{additions.join("\n")}\nend\n") unless additions.empty?
         abort "Could not find the Rails routes block in #{routes_path}" if updated == routes || (!additions.empty? && updated.nil?)
+
+        configure_application_files(host)
 
         features = File.join(host, "config/features.yml")
         FileUtils.cp(File.join(ROOT, "templates/config/features.yml"), features) unless File.exist?(features)
@@ -60,6 +66,7 @@ module Sloop
         if File.file?(package_path)
           package = JSON.parse(File.read(package_path))
           scripts = package.fetch("scripts", {})
+          PACKAGE_SCRIPTS.each { |name, command| scripts[name] = command }
           if scripts["build:css:compile"] && !scripts["build:css:compile"].include?(SASS_LOAD_PATH)
             scripts["build:css:compile"] += " #{SASS_LOAD_PATH}"
           elsif !scripts["build:css:compile"]
@@ -68,7 +75,8 @@ module Sloop
           if scripts["watch:css"] && !scripts["watch:css"].include?(SASS_GEM_PATH)
             scripts["watch:css"] = scripts["watch:css"].sub("--ext scss", "--watch \"#{SASS_GEM_PATH}\" --ext scss")
           end
-          File.write(package_path, "#{JSON.pretty_generate(package)}\n")
+          serialized_package = "#{JSON.pretty_generate(package)}\n"
+          File.write(package_path, serialized_package) if File.read(package_path) != serialized_package
         else
           warn "Warning: package.json not found; configure Bootstrap and the Sass load path for sloop-base"
         end
@@ -87,6 +95,40 @@ module Sloop
       rescue SystemCallError, JSON::ParserError => e
         warn "Error: #{e.message}"
         1
+      end
+
+      def self.configure_application_files(host)
+        application_config = File.join(host, "config/application.yml")
+        copy_template("application.yml", application_config)
+
+        application = File.join(host, "config/application.rb")
+        if File.file?(application)
+          content = File.read(application)
+          content = content.gsub(/^require "prun\/app"$/, 'require "sloop/base"')
+          unless content.include?('require "sloop/base"')
+            content = content.sub(/^(Bundler\.require.*\n)/, "\\1require \"sloop/base\"\n")
+          end
+          content = content.gsub(/^[ \t]*config\.time_zone =.*$/, "    config.time_zone = ::App[:time_zone]")
+          unless content.include?("config.time_zone = ::App[:time_zone]")
+            content = content.sub(/(^[ \t]*config\.load_defaults.*\n)/, "\\1    config.time_zone = ::App[:time_zone]\n")
+          end
+          File.write(application, content) if File.read(application) != content
+        end
+
+        %w[desktop-1280x720.webp mobile-435x900.webp].each do |name|
+          destination = File.join(host, "public", name)
+          next if File.file?(destination) && File.size(destination).positive?
+
+          FileUtils.mkdir_p(File.dirname(destination))
+          FileUtils.cp(File.join(ROOT, "templates/public", name), destination)
+        end
+      end
+
+      def self.copy_template(relative_path, destination)
+        return if File.exist?(destination)
+
+        FileUtils.mkdir_p(File.dirname(destination))
+        FileUtils.cp(File.join(ROOT, "templates", relative_path), destination)
       end
     end
   end
