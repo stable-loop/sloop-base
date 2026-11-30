@@ -9,4 +9,5 @@ Rails.application.config.after_initialize do |app|
   app.config.i18n.load_path = prioritize_app_locales.call(app.config.i18n.load_path)
   I18n.load_path = prioritize_app_locales.call(I18n.load_path)
   I18n.backend.reload!
+  I18n.default_locale = :es
 end
