@@ -8,13 +8,7 @@ credentials.
 Add this line to your application's Gemfile:
 
 ```ruby
-gem "sloop-base"
-```
-
-Then require it from the application:
-
-```ruby
-require "sloop/base"
+gem "sloop-base", github: "stable-loop/sloop-base", require: "sloop/base"
 ```
 
 The gem provides the top-level `App` and `Cred` helpers:
