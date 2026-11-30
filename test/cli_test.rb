@@ -74,8 +74,29 @@ class CLITest < Minitest::Test
                   "--skip-ci", "-j", "importmap", "-c", "bootstrap"],
                  JSON.parse(File.read(File.join(@directory, "rails-args.json")))
     assert_equal "/log\n.idea/\n", File.read(File.join(@directory, "example_app", ".gitignore"))
-    assert_equal "source 'https://rubygems.org'\ngem \"sloop-base\", require: \"sloop/base\"\n",
-                 File.read(File.join(@directory, "example_app", "Gemfile"))
+    gemfile = File.read(File.join(@directory, "example_app", "Gemfile"))
+    assert_includes gemfile, "gem \"sloop-base\", require: \"sloop/base\"\n"
+    assert_includes gemfile, <<~GEMFILE
+      # STABLE LOOP GEMS
+      # gem "sloop-base", path: "../sloop-base", require: "sloop/base"
+      gem "sloop-base", github: "stable-loop/sloop-base", require: "sloop/base"
+      # gem "sloop-ops", path: "../sloop-ops"
+      gem "sloop-ops", github: "stable-loop/sloop-ops"
+      # gem "sloop-auth", path: "../sloop-auth", require: "sloop/auth"
+      gem "sloop-auth", github: "stable-loop/sloop-auth", require: "sloop/auth"
+      # gem "sloop-pack", path: "../sloop-pack"
+      gem "sloop-pack", github: "stable-loop/sloop-pack"
+      # gem "sloop-data", path: "../sloop-data"
+      gem "sloop-data", github: "stable-loop/sloop-data"
+
+      group :development, :test do
+        # gem "sloop-dev", path: "../sloop-dev", require: "sloop/dev"
+        gem "sloop-dev", github: "stable-loop/sloop-dev", require: "sloop/dev"
+      end
+
+      # Third-party gems
+    GEMFILE
+    assert gemfile.end_with?("\n\n")
     assert_equal ["install"], JSON.parse(File.read(File.join(@directory, "example_app", "bundle-args.json")))
     assert_equal "Rails.application.routes.draw do\nend\n",
                  File.read(File.join(@directory, "example_app", "config/routes.rb"))
@@ -109,8 +130,9 @@ class CLITest < Minitest::Test
   def test_gemfile_with_trailing_newline_is_preserved
     _, stderr, status = run_cli("new", "example", "GEMFILE_CONTENT" => "gem 'rails'\n")
     assert status.success?, stderr
-    assert_equal "gem 'rails'\ngem \"sloop-base\", require: \"sloop/base\"\n",
-                 File.read(File.join(@directory, "example", "Gemfile"))
+    gemfile = File.read(File.join(@directory, "example", "Gemfile"))
+    assert gemfile.start_with?("gem 'rails'\n\ngem \"sloop-base\", require: \"sloop/base\"\n")
+    assert gemfile.end_with?("\n\n")
   end
 
   def test_invalid_arguments_do_not_run_rails

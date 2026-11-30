@@ -67,7 +67,21 @@ install and initialize `sloop-auth` to enable the sign-in links.
 
 ## Releasing
 
-Sign in to RubyGems with `gem signin`, update `lib/sloop/base/version.rb` to
-an unpublished version, and run `rake release` from the repository. This builds
-the gem and publishes it to RubyGems.org; the account must have permission to
-publish `sloop-base`. Rake must be installed.
+Sign in to RubyGems with `gem signin`, then run the release task from the
+repository. It increments the final number of the current version by default:
+
+```sh
+rake release
+```
+
+You can also provide the version explicitly:
+
+```sh
+rake 'release[1.0.2]'
+```
+
+The task updates and stages the version, builds the gem, then commits and pushes
+the staged changes to `origin main` before publishing the gem to RubyGems.org.
+Other unstaged or untracked files are not staged automatically. The generated
+gem artifact is removed when finished. The account must have permission to
+publish `sloop-base`.

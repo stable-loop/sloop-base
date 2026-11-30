@@ -6,6 +6,27 @@ require_relative "skeleton"
 module Sloop
   module Base
     class CLI
+      STABLE_LOOP_GEMS = <<~GEMFILE
+        # STABLE LOOP GEMS
+        # gem "sloop-base", path: "../sloop-base", require: "sloop/base"
+        gem "sloop-base", github: "stable-loop/sloop-base", require: "sloop/base"
+        # gem "sloop-ops", path: "../sloop-ops"
+        gem "sloop-ops", github: "stable-loop/sloop-ops"
+        # gem "sloop-auth", path: "../sloop-auth", require: "sloop/auth"
+        gem "sloop-auth", github: "stable-loop/sloop-auth", require: "sloop/auth"
+        # gem "sloop-pack", path: "../sloop-pack"
+        gem "sloop-pack", github: "stable-loop/sloop-pack"
+        # gem "sloop-data", path: "../sloop-data"
+        gem "sloop-data", github: "stable-loop/sloop-data"
+
+        group :development, :test do
+          # gem "sloop-dev", path: "../sloop-dev", require: "sloop/dev"
+          gem "sloop-dev", github: "stable-loop/sloop-dev", require: "sloop/dev"
+        end
+
+        # Third-party gems
+      GEMFILE
+
       def self.run(args)
         return Skeleton.run if args == ["skeleton"]
 
@@ -38,8 +59,9 @@ module Sloop
 
         gemfile = File.join(app_name, "Gemfile")
         gemfile_content = File.read(gemfile)
-        gemfile_content += "\n" unless gemfile_content.empty? || gemfile_content.end_with?("\n")
-        File.write(gemfile, "#{gemfile_content}gem \"sloop-base\", require: \"sloop/base\"\n")
+        gemfile_content = gemfile_content.rstrip
+        gemfile_content = "#{gemfile_content}\n\n" unless gemfile_content.empty?
+        File.write(gemfile, "#{gemfile_content}gem \"sloop-base\", require: \"sloop/base\"\n\n#{STABLE_LOOP_GEMS.rstrip}\n\n")
 
         unless system("bundle", "install", chdir: app_name)
           warn "Error: bundle install failed in #{app_name}"
