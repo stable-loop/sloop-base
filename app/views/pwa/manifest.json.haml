@@ -1,6 +1,6 @@
 :plain
   {
-    "id": "#{Rails.env.development? ? "http://localhost:#{App[:local_port]}" : App[:url]}",
+    "id": "#{Rails.env.development? ? "http://localhost:#{App[:port]}" : App[:url]}",
     "start_url": "/",
     "scope": "/",
     "name": "#{App[:name]}",
