@@ -22,4 +22,5 @@ Gem::Specification.new do |spec|
   spec.add_dependency "railties", ">= 7.0"
   spec.add_dependency "haml-rails"
   spec.add_dependency "nokogiri"
+  spec.add_dependency "pagy", "~> 43.8.0"
 end
