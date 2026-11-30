@@ -2,6 +2,6 @@
 
 module Sloop
   module Base
-    VERSION = "0.1.4".freeze
+    VERSION = "0.1.6".freeze
   end
 end
