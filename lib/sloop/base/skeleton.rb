@@ -26,10 +26,6 @@ module Sloop
       ].freeze
       SASS_GEM_PATH = '$(bundle show sloop-base 2>/dev/null || printf ../sloop-base)/app/assets/stylesheets'
       SASS_LOAD_PATH = "--load-path=#{SASS_GEM_PATH}"
-      PACKAGE_SCRIPTS = {
-        "sync:metadata" => "bundle exec sloop-base-sync-package-metadata",
-        "preinstall" => "bundle exec sloop-base-sync-package-metadata"
-      }.freeze
 
       def self.run
         host = Dir.pwd
@@ -66,7 +62,6 @@ module Sloop
         if File.file?(package_path)
           package = JSON.parse(File.read(package_path))
           scripts = package.fetch("scripts", {})
-          PACKAGE_SCRIPTS.each { |name, command| scripts[name] = command }
           if scripts["build:css:compile"] && !scripts["build:css:compile"].include?(SASS_LOAD_PATH)
             scripts["build:css:compile"] += " #{SASS_LOAD_PATH}"
           elsif !scripts["build:css:compile"]

@@ -65,8 +65,8 @@ class SkeletonTest < Minitest::Test
     package = read("package.json")
     assert_includes package, "bundle show sloop-base"
     package_data = JSON.parse(package)
-    assert_equal "bundle exec sloop-base-sync-package-metadata", package_data.fetch("scripts").fetch("preinstall")
-    assert_equal "bundle exec sloop-base-sync-package-metadata", package_data.fetch("scripts").fetch("sync:metadata")
+    refute package_data.fetch("scripts").key?("preinstall")
+    refute package_data.fetch("scripts").key?("sync:metadata")
     stylesheet = read("app/assets/stylesheets/application.bootstrap.scss")
     assert_includes stylesheet, "@import 'sloop_base/docs';"
     assert_includes read("config/application.rb"), 'require "sloop/base"'
@@ -79,6 +79,20 @@ class SkeletonTest < Minitest::Test
     assert_equal routes, read("config/routes.rb")
     assert_equal package, read("package.json")
     assert_equal stylesheet, read("app/assets/stylesheets/application.bootstrap.scss")
+  end
+
+  def test_preserves_existing_package_metadata_scripts
+    package = JSON.parse(read("package.json"))
+    package.fetch("scripts")["preinstall"] = "custom preinstall"
+    package.fetch("scripts")["sync:metadata"] = "custom metadata sync"
+    write("package.json", JSON.generate(package))
+
+    _, stderr, status = run_skeleton
+
+    assert status.success?, stderr
+    scripts = JSON.parse(read("package.json")).fetch("scripts")
+    assert_equal "custom preinstall", scripts.fetch("preinstall")
+    assert_equal "custom metadata sync", scripts.fetch("sync:metadata")
   end
 
   def test_missing_features_are_installed
