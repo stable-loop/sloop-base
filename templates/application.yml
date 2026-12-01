@@ -10,6 +10,7 @@ shared:
   tag: appname
   local_port: 3016
   id: com.appname.app
+  copyright: 2026 AppName Inc.
   developer: Stableloop.dev
   email: support@stableloop.dev
   s3_public:

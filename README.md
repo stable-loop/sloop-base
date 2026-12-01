@@ -20,12 +20,10 @@ Cred[:database_password]
 
 ## Creating an application
 
-With the gem and Rails installed, to change into the new application
-automatically in Bash, add this line to
-`~/.bashrc` and reload it (or run the line in your current shell):
+Install gem:
 
-```bash
-source "$(ruby -e 'print Gem::Specification.find_by_name("sloop-base").full_gem_path')/lib/sloop/base/sloop-base.bash"
+```sh
+gem install sloop-base
 ```
 
 Then run:
