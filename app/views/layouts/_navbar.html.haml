@@ -12,8 +12,9 @@
         - else
           %li.nav-item.print-hide
             = link_to t("pricing.link"), pricing_path, class: "nav-link"
-          %li.nav-item.print-hide
-            = link_to t("downloads.link"), downloads_path, class: "nav-link"
+          - if sloop_pack_available?
+            %li.nav-item.print-hide
+              = link_to t("downloads.link"), downloads_path, class: "nav-link"
           - if authentication_available?
             = render 'layouts/navbar/login'
         = render 'layouts/navbar/settings'

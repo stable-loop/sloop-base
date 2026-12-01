@@ -13,6 +13,7 @@ module Sloop
         respond_to?(:user_signed_in?) && respond_to?(:new_user_session_path) &&
           respond_to?(:new_user_registration_path) && respond_to?(:destroy_user_session_path)
       end
+      def sloop_pack_available? = Rails.root.join("config/packages/config.rb").file?
     end
   end
 end

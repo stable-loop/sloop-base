@@ -8,7 +8,7 @@ shared:
   repo_url: git@github.com:stable-loop/appname.git
   domain: appname.com
   tag: appname
-  local_port: 3016
+  port: 3016
   id: com.appname.app
   copyright: 2026 AppName Inc.
   developer: Stableloop.dev
