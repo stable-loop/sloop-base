@@ -1,0 +1,11 @@
+es:
+  pricing:
+    feature: "Funcionalidad"
+    visitors: "Visitantes"
+    registered: "Usuarios registrados"
+    subscribed: "Suscriptores"
+    available: "Disponible"
+    unavailable: "No disponible"
+    public_note: "Las funciones públicas están disponibles para todos."
+    ownership_note: "Algunas funciones requieren una cuenta."
+    offline_note: "La disponibilidad puede variar sin conexión."

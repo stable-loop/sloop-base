@@ -1,0 +1,11 @@
+en:
+  pricing:
+    feature: "Feature"
+    visitors: "Visitors"
+    registered: "Registered users"
+    subscribed: "Subscribers"
+    available: "Available"
+    unavailable: "Unavailable"
+    public_note: "Public features are available to everyone."
+    ownership_note: "Some features require an account."
+    offline_note: "Availability may vary when offline."

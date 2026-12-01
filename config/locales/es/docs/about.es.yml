@@ -1,0 +1,13 @@
+es:
+  about:
+    title: "Acerca de"
+    description: "Acerca de esta aplicación"
+    eyebrow: "Sobre nosotros"
+    intro: "Conoce más sobre esta aplicación."
+    origin_title: "Nuestra historia"
+    origin_body: "Esta aplicación se creó para ayudar a las personas."
+    development_title_prefix: "Desarrollado por"
+    development_body_after: "crea software para las personas."
+    vision_title: "Nuestra visión"
+    vision_body: "Hacer que las herramientas útiles sean accesibles para todos."
+    blessing: "Gracias por visitarnos."
