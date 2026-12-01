@@ -71,9 +71,8 @@ module Sloop
         warn <<~WARNING
           Warning: create the credentials Cred[:db_user] and Cred[:db_pass] using the console command 'cred':
 
-          development:
-            db_user: postgres
-            db_pass: postgres
+          db_user: postgres
+          db_pass: postgres
 
           production:
             db_user: #{app_name}
