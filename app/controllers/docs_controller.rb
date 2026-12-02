@@ -1,14 +1,4 @@
 class DocsController < ApplicationController
-  layout "application", only: %i[landing pricing downloads about]
-
-  def landing; end
-
-  def about; end
-
-  def pricing; end
-
-  def downloads; end
-
   def index; end
 
   def songs; end

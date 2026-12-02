@@ -11,14 +11,14 @@ module Sloop
         [<<~RUBY.chomp, /^\s*root\b/],
             if defined?(Devise) && Devise.mappings.key?(:user)
               authenticated :user do
-                root "docs#index", as: :authenticated_root
+                root "pages#dashboard", as: :authenticated_root
               end
             end
-            root "docs#landing"
+            root "pages#landing"
         RUBY
-        ['get :about, to: "docs#about"', /^\s*get\s+:about\b/],
-        ['get :pricing, to: "docs#pricing"', /^\s*get\s+:pricing\b/],
-        ['get :downloads, to: "docs#downloads"', /^\s*get\s+:downloads\b/],
+        ['get :about, to: "pages#about"', /^\s*get\s+:about\b/],
+        ['get :pricing, to: "pages#pricing"', /^\s*get\s+:pricing\b/],
+        ['get :downloads, to: "pages#downloads"', /^\s*get\s+:downloads\b/],
         ['get :docs, to: "docs#index"', /^\s*get\s+:docs\b/],
         ['get "/locale/:id" => "locale#switch"', /^\s*get\s+["']\/locale\/:id["']/],
         ['get "manifest" => "rails/pwa#manifest", as: :pwa_manifest', /^\s*get\s+["']manifest["']/],

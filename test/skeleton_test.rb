@@ -57,8 +57,11 @@ class SkeletonTest < Minitest::Test
     refute File.exist?(File.join(@directory, "app/views/pwa/manifest.json.erb"))
     assert_equal "custom Haml layout", read("app/views/layouts/application.html.haml")
     routes = read("config/routes.rb")
-    assert_includes routes, 'root "docs#landing"'
-    assert_includes routes, 'root "docs#index", as: :authenticated_root'
+    assert_includes routes, 'root "pages#landing"'
+    assert_includes routes, 'root "pages#dashboard", as: :authenticated_root'
+    assert_includes routes, 'get :about, to: "pages#about"'
+    assert_includes routes, 'get :pricing, to: "pages#pricing"'
+    assert_includes routes, 'get :downloads, to: "pages#downloads"'
     assert_includes routes, 'get "manifest" => "rails/pwa#manifest", as: :pwa_manifest'
     assert_includes routes, 'get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }'
     assert_includes routes, 'get "/locale/:id" => "locale#switch"'
@@ -129,7 +132,8 @@ class SkeletonTest < Minitest::Test
   def test_required_engine_resources_are_packaged
     spec = Gem::Specification.load(File.join(ROOT, "sloop-base.gemspec"))
     %w[
-      app/views/docs/pricing.html.haml app/views/layouts/application.html.haml
+      app/views/pages/dashboard.html.haml app/views/pages/pricing.html.haml
+      app/views/layouts/application.html.haml
       app/views/pwa/manifest.json.haml app/views/pwa/service-worker.js.erb
       app/assets/javascripts/controllers/config/theme_controller.js
       config/initializers/locale.rb config/importmap.rb templates/config/features.yml
