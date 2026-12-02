@@ -16,3 +16,5 @@ es:
     title: "Bienvenido"
     description: "Bienvenido"
     start: "Empezar"
+  dashboard:
+    title: "Panel de control"

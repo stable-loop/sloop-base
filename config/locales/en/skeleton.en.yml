@@ -16,3 +16,5 @@ en:
     title: "Welcome"
     description: "Welcome"
     start: "Get started"
+  dashboard:
+    title: "Dashboard"
