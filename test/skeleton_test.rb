@@ -46,11 +46,11 @@ class SkeletonTest < Minitest::Test
   end
 
   def test_installs_skeleton_without_overwriting_existing_files_and_is_idempotent
-    write("config/features.yml", "custom: '111'\n")
+    write("config/pricing.yml", "custom: '111'\n")
     write("app/assets/images/nav_dark.png", "custom image")
     _, stderr, status = run_skeleton
     assert status.success?, stderr
-    assert_equal "custom: '111'\n", read("config/features.yml")
+    assert_equal "custom: '111'\n", read("config/pricing.yml")
     assert_equal "custom image", read("app/assets/images/nav_dark.png")
     assert File.file?(File.join(@directory, "app/assets/images/nav_light.png"))
     refute File.exist?(File.join(@directory, "app/views/layouts/application.html.erb"))
@@ -84,6 +84,12 @@ class SkeletonTest < Minitest::Test
     assert_equal stylesheet, read("app/assets/stylesheets/application.bootstrap.scss")
   end
 
+  def test_missing_pricing_config_is_installed
+    _, stderr, status = run_skeleton
+    assert status.success?, stderr
+    assert_equal File.read(File.join(ROOT, "templates/config/pricing.yml")), read("config/pricing.yml")
+  end
+
   def test_preserves_existing_package_metadata_scripts
     package = JSON.parse(read("package.json"))
     package.fetch("scripts")["preinstall"] = "custom preinstall"
@@ -96,12 +102,6 @@ class SkeletonTest < Minitest::Test
     scripts = JSON.parse(read("package.json")).fetch("scripts")
     assert_equal "custom preinstall", scripts.fetch("preinstall")
     assert_equal "custom metadata sync", scripts.fetch("sync:metadata")
-  end
-
-  def test_missing_features_are_installed
-    _, stderr, status = run_skeleton
-    assert status.success?, stderr
-    assert_equal File.read(File.join(ROOT, "templates/config/features.yml")), read("config/features.yml")
   end
 
   def test_missing_routes_fails_without_modifying_application
@@ -133,10 +133,12 @@ class SkeletonTest < Minitest::Test
     spec = Gem::Specification.load(File.join(ROOT, "sloop-base.gemspec"))
     %w[
       app/views/pages/dashboard.html.haml app/views/pages/pricing.html.haml
+      app/services/features.rb config/locales/en/pages/pricing.yml
+      config/locales/es/pages/pricing.yml templates/config/pricing.yml
       app/views/layouts/application.html.haml
       app/views/pwa/manifest.json.haml app/views/pwa/service-worker.js.erb
       app/assets/javascripts/controllers/config/theme_controller.js
-      config/initializers/locale.rb config/importmap.rb templates/config/features.yml
+      config/initializers/locale.rb config/importmap.rb
       templates/application.yml
       templates/public/desktop-1280x720.webp templates/public/mobile-435x900.webp
     ].each { |path| assert_includes spec.files, path }

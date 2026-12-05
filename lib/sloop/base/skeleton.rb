@@ -40,8 +40,8 @@ module Sloop
 
         configure_application_files(host)
 
-        features = File.join(host, "config/features.yml")
-        FileUtils.cp(File.join(ROOT, "templates/config/features.yml"), features) unless File.exist?(features)
+        pricing = File.join(host, "config/pricing.yml")
+        FileUtils.cp(File.join(ROOT, "templates/config/pricing.yml"), pricing) unless File.exist?(pricing)
         %w[nav_dark.png nav_light.png].each do |name|
           destination = File.join(host, "app/assets/images", name)
           next if File.file?(destination) && File.size(destination).positive?

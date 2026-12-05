@@ -1,33 +1,39 @@
 - content_for(:title) { t("pricing.title") }
 - content_for(:description) { t("pricing.intro") }
+- plans = Features.plans
 
-%main.container.overflow-x-hidden.py-4.py-lg-5
-  .text-center.mb-4
-    %h1.display-6.fw-bold= t("pricing.title")
-    %p.lead.text-body-secondary= t("pricing.intro")
-  .table-responsive
-    %table.table.table-striped.align-middle
-      %thead
-        %tr
-          %th{ scope: "col" }= t("pricing.feature")
-          %th.text-center{ scope: "col" }= t("pricing.visitors")
-          %th.text-center{ scope: "col" }= t("pricing.registered")
-          %th.text-center{ scope: "col" }= t("pricing.subscribed")
-      %tbody
-        - Features.config.each do |feature, statuses|
-          %tr
-            %th{ scope: "row" }= t("pricing.features.#{feature}")
-            - statuses.each do |status|
-              %td.text-center
-                - if status == :coming_soon
-                  %span.badge.text-bg-warning= t("pricing.coming_soon")
-                - else
-                  - available = status == :available
-                  - bi_class = available ? "bi-check-circle-fill text-success" : "bi-dash-circle text-body-secondary"
-                  %i.bi{ class: bi_class, "aria-hidden": "true" }
-                  %span.visually-hidden= t(available ? "pricing.available" : "pricing.unavailable")
-  %p.text-body-secondary= t("pricing.public_note")
-  %p.text-body-secondary= t("pricing.ownership_note")
-  %p.text-body-secondary= t("pricing.offline_note")
-  - if authentication_available? && !user_signed_in?
-    = link_to t("landing.start"), new_user_registration_path, class: "btn btn-primary"
+.text-center.mb-4
+  %h1.display-6.fw-bold= t("pricing.title")
+  %p.lead.text-body-secondary= t("pricing.intro")
+%table.table.table-striped.table-responsive.align-middle
+  %thead
+    %tr
+      %th{ scope: "col" }= t("pricing.feature")
+      - plans.each do |plan, details|
+        - plan_key = "pricing.plans.#{plan}"
+        %th.text-center{ scope: "col" }
+          = t("#{plan_key}.title")
+          - if details.key?("monthly")
+            %small.d-block.text-body-secondary
+              - if details["monthly"].zero?
+                = t("#{plan_key}.free")
+              - else
+                - amount = format("%.2f", details["monthly"]).tr(".", t("pricing.price_decimal_separator"))
+                = t("#{plan_key}.price", amount: amount)
+  %tbody
+    - Features.config.each do |feature, statuses|
+      - feature_copy_key = "pricing.features.#{feature}"
+      %tr
+        %th{ scope: "row" }
+          = t("#{feature_copy_key}.title")
+          %small.fw-normal.text-body-secondary= "¡¡ #{t("#{feature_copy_key}.hook")} !!"
+          %small.d-block.fw-normal.text-body-secondary= t("#{feature_copy_key}.description")
+        - statuses.each do |status|
+          %td.text-center
+            - if status == :coming_soon
+              %span.badge.text-bg-warning= t("pricing.coming_soon")
+            - else
+              - available = status == :available
+              - bi_class = available ? "bi-check-circle-fill text-success" : "bi-dash-circle text-body-secondary"
+              %i.bi{ class: bi_class, "aria-hidden": "true" }
+              %span.visually-hidden= t(available ? "pricing.available" : "pricing.unavailable")

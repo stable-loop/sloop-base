@@ -102,7 +102,7 @@ class CLITest < Minitest::Test
                  File.read(File.join(@directory, "example_app", "config/routes.rb"))
     refute_includes File.read(File.join(@directory, "example_app", "app/assets/stylesheets/application.scss")),
                     "@import 'sloop_base/docs';"
-    refute File.exist?(File.join(@directory, "example_app", "config/features.yml"))
+    refute File.exist?(File.join(@directory, "example_app", "config/pricing.yml"))
 
     template = File.read(File.join(ROOT, "lib", "sloop", "base", "templates", "database.yml"))
     database = File.read(File.join(@directory, "example_app", "config", "database.yml"))

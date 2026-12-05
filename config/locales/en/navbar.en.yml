@@ -1,8 +1,6 @@
 en:
   navbar:
     home: "Home"
-  pricing:
-    link: "Pricing"
   downloads:
     link: "Downloads"
   docs:

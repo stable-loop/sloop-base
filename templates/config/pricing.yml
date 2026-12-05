@@ -1,0 +1,10 @@
+# Pricing configuration
+# Each feature must have one character per plan, in plan order.
+
+plans:
+  visitors: {}
+  registered: {}
+  subscribed: {}
+
+# Example: features: { public_content: "111" }
+features: {}

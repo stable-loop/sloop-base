@@ -1,9 +1,17 @@
 es:
   pricing:
+    title: "Compara las funciones"
+    intro: "Descubre qué puedes hacer como visitante, usuario gratuito o usuario suscrito."
+    link: "Precios"
     feature: "Funcionalidad"
-    visitors: "Visitantes"
-    registered: "Usuarios registrados"
-    subscribed: "Suscriptores"
+    price_decimal_separator: ","
+    plans:
+      visitors:
+        title: "Visitantes"
+      registered:
+        title: "Usuarios registrados"
+      subscribed:
+        title: "Suscriptores"
     available: "Disponible"
     unavailable: "No disponible"
     coming_soon: "Próximamente"

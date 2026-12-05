@@ -17,7 +17,14 @@ class FeaturesTest < Minitest::Test
   def setup
     @root = Pathname.new(Dir.mktmpdir("sloop-base-features"))
     FileUtils.mkdir_p(@root.join("config"))
-    File.write(@root.join("config", "features.yml"), "menu: '10x'\n")
+    File.write(@root.join("config", "pricing.yml"), <<~YAML)
+      plans:
+        visitors: {}
+        registered: {}
+        subscribed: {}
+      features:
+        menu: '10x'
+    YAML
   end
 
   def teardown
@@ -28,5 +35,37 @@ class FeaturesTest < Minitest::Test
   def test_config_maps_feature_states
     Rails.root = @root
     assert_equal [["menu", %i[available unavailable coming_soon]]], Features.config
+  end
+
+  def test_config_reads_monthly_plan_prices
+    Rails.root = @root
+    File.write(@root.join("config", "pricing.yml"), <<~YAML)
+      plans:
+        client:
+          monthly: 0
+        venue:
+          monthly: 7.95
+      features:
+        menu: '11'
+    YAML
+
+    assert_equal({ "client" => { "monthly" => 0 }, "venue" => { "monthly" => 7.95 } }, Features.plans)
+    assert_equal [["menu", %i[available available]]], Features.config
+  end
+
+  def test_config_supports_more_than_three_plans
+    Rails.root = @root
+    File.write(@root.join("config", "pricing.yml"), <<~YAML)
+      plans:
+        client: {}
+        venue: {}
+        partner: {}
+        enterprise: {}
+      features:
+        menu: '101x'
+    YAML
+
+    assert_equal 4, Features.plans.length
+    assert_equal [["menu", %i[available unavailable available coming_soon]]], Features.config
   end
 end

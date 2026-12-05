@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "yaml"
 
 class Features
@@ -7,12 +9,14 @@ class Features
     "x" => :coming_soon
   }.freeze
 
-  def self.config
-    features = YAML.load_file(Rails.root.join("config/features.yml"))
-    return [] unless features.is_a?(Hash)
+  class << self
+    def load_configuration = YAML.load_file(Rails.root.join("config/pricing.yml"))
+    def plans = load_configuration.fetch("plans")
 
-    features.map do |feat, availability|
-      [feat, availability.to_s.chars.map { |status| STATUS.fetch(status) }]
+    def config
+      load_configuration.fetch("features").map do |feature, availability|
+        [feature, availability.chars.map { |status| STATUS.fetch(status) }]
+      end
     end
   end
 end
