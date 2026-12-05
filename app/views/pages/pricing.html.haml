@@ -14,14 +14,18 @@
           %th.text-center{ scope: "col" }= t("pricing.registered")
           %th.text-center{ scope: "col" }= t("pricing.subscribed")
       %tbody
-        - Features.config.each do |feature, availability|
+        - Features.config.each do |feature, statuses|
           %tr
             %th{ scope: "row" }= t("pricing.features.#{feature}")
-            - availability.each do |available|
-              - bi_class = available ? "bi-check-circle-fill text-success" : "bi-dash-circle text-body-secondary"
+            - statuses.each do |status|
               %td.text-center
-                %i.bi{ class: bi_class, "aria-hidden": "true" }
-                %span.visually-hidden= t(available ? "pricing.available" : "pricing.unavailable")
+                - if status == :coming_soon
+                  %span.badge.text-bg-warning= t("pricing.coming_soon")
+                - else
+                  - available = status == :available
+                  - bi_class = available ? "bi-check-circle-fill text-success" : "bi-dash-circle text-body-secondary"
+                  %i.bi{ class: bi_class, "aria-hidden": "true" }
+                  %span.visually-hidden= t(available ? "pricing.available" : "pricing.unavailable")
   %p.text-body-secondary= t("pricing.public_note")
   %p.text-body-secondary= t("pricing.ownership_note")
   %p.text-body-secondary= t("pricing.offline_note")

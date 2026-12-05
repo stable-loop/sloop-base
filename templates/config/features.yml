@@ -1,5 +1,5 @@
 # Features configuration file
-# Digit: 1 = enabled, 0 = disabled
+# Digit: 1 = enabled, 0 = disabled, x = in development
 # First digit for 'Visitors' features,
 # Second for 'Free registered users',
 # Third for 'Subscribed users'.

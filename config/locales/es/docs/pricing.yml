@@ -6,6 +6,7 @@ es:
     subscribed: "Suscriptores"
     available: "Disponible"
     unavailable: "No disponible"
+    coming_soon: "Próximamente"
     public_note: "Las funciones públicas están disponibles para todos."
     ownership_note: "Algunas funciones requieren una cuenta."
     offline_note: "La disponibilidad puede variar sin conexión."

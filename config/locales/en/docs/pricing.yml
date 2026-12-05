@@ -6,6 +6,7 @@ en:
     subscribed: "Subscribers"
     available: "Available"
     unavailable: "Unavailable"
+    coming_soon: "Coming soon"
     public_note: "Public features are available to everyone."
     ownership_note: "Some features require an account."
     offline_note: "Availability may vary when offline."
