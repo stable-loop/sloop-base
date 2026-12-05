@@ -25,7 +25,7 @@
       - feature_copy_key = "pricing.features.#{feature}"
       %tr
         %th{ scope: "row" }
-          = t("#{feature_copy_key}.title")
+          = link_to t("#{feature_copy_key}.title"), docs_page_path(page: feature), class: "text-body text-decoration-none"
           %small.fw-normal.text-body-secondary= "¡¡ #{t("#{feature_copy_key}.hook")} !!"
           %small.d-block.fw-normal.text-body-secondary= t("#{feature_copy_key}.description")
         - statuses.each do |status|
