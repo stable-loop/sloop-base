@@ -62,6 +62,8 @@ class SkeletonTest < Minitest::Test
     assert_includes routes, 'get :about, to: "pages#about"'
     assert_includes routes, 'get :pricing, to: "pages#pricing"'
     assert_includes routes, 'get :downloads, to: "pages#downloads"'
+    assert_includes routes, 'get "/docs", to: "docs#index", as: :docs'
+    assert_includes routes, 'get "/docs/:page", to: "docs#show", as: :docs_page'
     assert_includes routes, 'get "manifest" => "rails/pwa#manifest", as: :pwa_manifest'
     assert_includes routes, 'get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }'
     assert_includes routes, 'get "/locale/:id" => "locale#switch"'
@@ -88,6 +90,17 @@ class SkeletonTest < Minitest::Test
     _, stderr, status = run_skeleton
     assert status.success?, stderr
     assert_equal File.read(File.join(ROOT, "templates/config/pricing.yml")), read("config/pricing.yml")
+  end
+
+  def test_generic_docs_route_is_added_without_duplicating_symbolic_index_route
+    write("config/routes.rb", "Rails.application.routes.draw do\n  get :docs, to: \"docs#index\"\nend\n")
+
+    _, stderr, status = run_skeleton
+
+    assert status.success?, stderr
+    routes = read("config/routes.rb")
+    assert_equal 1, routes.lines.count { |line| line.include?("docs#index") }
+    assert_includes routes, 'get "/docs/:page", to: "docs#show", as: :docs_page'
   end
 
   def test_preserves_existing_package_metadata_scripts

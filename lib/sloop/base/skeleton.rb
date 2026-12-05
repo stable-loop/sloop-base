@@ -19,7 +19,8 @@ module Sloop
         ['get :about, to: "pages#about"', /^\s*get\s+:about\b/],
         ['get :pricing, to: "pages#pricing"', /^\s*get\s+:pricing\b/],
         ['get :downloads, to: "pages#downloads"', /^\s*get\s+:downloads\b/],
-        ['get :docs, to: "docs#index"', /^\s*get\s+:docs\b/],
+        ['get "/docs", to: "docs#index", as: :docs', /^\s*get\s+(?::docs\b|["']\/?docs["'])/],
+        ['get "/docs/:page", to: "docs#show", as: :docs_page', /^\s*get\s+["']\/?docs\/:page["']/],
         ['get "/locale/:id" => "locale#switch"', /^\s*get\s+["']\/locale\/:id["']/],
         ['get "manifest" => "rails/pwa#manifest", as: :pwa_manifest', /^\s*get\s+["']manifest["']/],
         ['get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }', /^\s*get\s+["']service-worker["']/]

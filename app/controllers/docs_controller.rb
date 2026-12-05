@@ -1,5 +1,12 @@
 class DocsController < ApplicationController
+  layout "docs"
+
   def index; end
+
+  def show
+    @page = params[:page].to_s
+    render template: "docs/#{@page}"
+  end
 
   def songs; end
 
