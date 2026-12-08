@@ -5,11 +5,7 @@
 .text-center.mb-4
   %h1.display-6.fw-bold= t("pricing.title")
   %p.lead.text-body-secondary= t("pricing.intro")
-%table.table.table-striped.align-middle{ style: "table-layout: fixed;" }
-  %colgroup
-    %col{ style: "width: 40%;" }
-    - plans.each do
-      %col
+%table.table.table-striped.align-middle
   %thead
     %tr
       %th{ scope: "col" }= t("pricing.feature")
