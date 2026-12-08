@@ -1,6 +1,7 @@
 - content_for(:title) { t("pricing.title") }
 - content_for(:description) { t("pricing.intro") }
 - plans = Features.plans
+- sticky_header_offset = user_signed_in? ? "-1rem" : "3.5rem"
 
 .text-center.mb-4
   %h1.display-6.fw-bold= t("pricing.title")
@@ -8,10 +9,10 @@
 %table.table.table-striped.align-middle{ style: "width: 100%; table-layout: fixed;" }
   %thead
     %tr
-      %th{ scope: "col", style: "width: 40%;" }= t("pricing.feature")
+      %th.position-sticky.bg-body{ scope: "col", style: "top: #{sticky_header_offset}; z-index: 1020; width: 40%;" }= t("pricing.feature")
       - plans.each do |plan, details|
         - plan_key = "pricing.plans.#{plan}"
-        %th.text-center{ scope: "col" }
+        %th.text-center.position-sticky.bg-body{ scope: "col", style: "top: #{sticky_header_offset}; z-index: 1020;" }
           = t("#{plan_key}.title")
           - if details.key?("monthly")
             %small.d-block.text-body-secondary
