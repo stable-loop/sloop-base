@@ -6,6 +6,42 @@
 .text-center.mb-4.mt-3
   %h1.display-6.fw-bold= t("pricing.title")
   %p.lead.text-body-secondary= t("pricing.intro")
+- previous_cumulative_plan_index = nil
+- previous_cumulative_plan_title = nil
+.row.g-3.mb-5.justify-content-center
+  - plans.each_with_index do |(plan, details), plan_index|
+    - previous_plan_index = details["no_cumulative"] ? nil : previous_cumulative_plan_index
+    - previous_plan_title = previous_plan_index ? previous_cumulative_plan_title : nil
+    - card_style = "width: 16rem; max-width: calc(100vw - 3rem);"
+    - card_style += " transform: scale(1.1); position: relative; z-index: 1;" if details["recommended"]
+    - plan_key = "pricing.plans.#{plan}"
+    .col-auto
+      .card.h-100{ style: card_style }
+        .card-header.text-center
+          %h2.h5.card-title.mb-1= t("#{plan_key}.title")
+          %p.fs-3.fw-bold.mb-0
+            - if details.key?("monthly")
+              - if details["monthly"].zero?
+                = t("#{plan_key}.free")
+              - else
+                - amount = format("%.2f", details["monthly"]).tr(".", t("pricing.price_decimal_separator"))
+                = t("#{plan_key}.price", amount: amount)
+          - if details["recommended"]
+            %span.badge.text-bg-warning.mt-2
+              %i.bi.bi-trophy.me-1{ "aria-hidden": "true" }
+              = t("pricing.recommended")
+        .card-body
+          - if previous_plan_title
+            %p.text-body-secondary= t("pricing.includes_previous_plan", plan: previous_plan_title)
+          %ul.list-unstyled.mb-0
+            - Features.config.each do |feature, statuses|
+              - if statuses[plan_index] == :available && (!previous_plan_index || statuses[previous_plan_index] != :available)
+                %li.d-flex.align-items-baseline.gap-2.mb-2
+                  %i.bi.bi-check-circle-fill.text-success{ "aria-hidden": "true" }
+                  %span= t("pricing.features.#{feature}.title")
+    - unless details["no_cumulative"]
+      - previous_cumulative_plan_index = plan_index
+      - previous_cumulative_plan_title = t("#{plan_key}.title")
 %table.table.table-striped.align-middle{ style: "width: 100%; table-layout: fixed;" }
   %thead
     %tr

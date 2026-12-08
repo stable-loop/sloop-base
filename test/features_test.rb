@@ -68,4 +68,18 @@ class FeaturesTest < Minitest::Test
     assert_equal 4, Features.plans.length
     assert_equal [["menu", %i[available unavailable available coming_soon]]], Features.config
   end
+
+  def test_plans_preserve_no_cumulative_metadata
+    Rails.root = @root
+    File.write(@root.join("config", "pricing.yml"), <<~YAML)
+      plans:
+        independent:
+          no_cumulative: true
+        standard: {}
+      features:
+        menu: '11'
+    YAML
+
+    assert_equal({ "independent" => { "no_cumulative" => true }, "standard" => {} }, Features.plans)
+  end
 end
