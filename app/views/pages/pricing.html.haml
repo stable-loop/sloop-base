@@ -5,10 +5,10 @@
 .text-center.mb-4
   %h1.display-6.fw-bold= t("pricing.title")
   %p.lead.text-body-secondary= t("pricing.intro")
-%table.table.table-striped.align-middle
+%table.table.table-striped.align-middle{ style: "width: 100%; table-layout: fixed;" }
   %thead
     %tr
-      %th{ scope: "col" }= t("pricing.feature")
+      %th{ scope: "col", style: "width: 40%;" }= t("pricing.feature")
       - plans.each do |plan, details|
         - plan_key = "pricing.plans.#{plan}"
         %th.text-center{ scope: "col" }
